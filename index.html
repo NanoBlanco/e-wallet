@@ -1,8 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+      integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <!-- Bootstrap 4 CSS -->
     <link
       rel="stylesheet"
@@ -17,22 +26,63 @@
     class="bg-light d-flex justify-content-center align-items-center"
     style="height: 100vh"
   >
-    <div class="card p-4" style="width: 350px">
+    <div
+      class="card p-4"
+      style="width: 350px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3)"
+    >
       <h4 class="text-center mb-3">Wallet Digital</h4>
-      <input
-        type="email"
-        id="email"
-        class="form-control mb-2"
-        placeholder="correo@dominio.com"
-      />
-      <input
-        type="password"
-        name="clave"
-        id="password"
-        class="form-control mb-2"
-        placeholder="Clave de acceso"
-      />
-      <div class="text-danger text-center mb-2" id="msg"></div>
+      <div
+        class="text-danger text-center mb-2"
+        style="display: none"
+        id="msg_val"
+      >
+        usuario o clave inválida
+      </div>
+      <div class="input-group">
+        <input
+          type="email"
+          id="correo"
+          class="form-control mb-2"
+          placeholder="correo@dominio.com"
+          autofocus
+          autocomplete="off"
+        />
+      </div>
+      <div
+        class="text-danger text-center mb-2"
+        style="display: none"
+        id="msg_user"
+      >
+        Debe ingresar un usuario válido
+      </div>
+      <div class="input-group mb-3">
+        <input
+          type="password"
+          name="clave"
+          id="password"
+          class="form-control"
+          placeholder="Clave de acceso"
+          autocomplete="off"
+          aria-describedby="togglePassword"
+        />
+
+        <div class="input-group-append">
+          <button
+            type="button"
+            id="togglePassword"
+            aria-label="Mostrar contraseña"
+          >
+            <i class="fa-solid fa-eye"></i>
+          </button>
+        </div>
+      </div>
+      <div
+        class="text-danger text-center mb-2"
+        style="display: none"
+        id="msg_pass"
+      >
+        Debe ingresar su clave
+      </div>
       <button type="button" id="btnLogin" class="btn btn-primary btn-block">
         Ingresar
       </button>

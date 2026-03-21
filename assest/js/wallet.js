@@ -1,17 +1,44 @@
 $(document).ready(function () {
   // Index.html
   $("#btnLogin").click(function () {
-    const correo = $("#email").val().trim();
+    const correo = $("#correo").val().trim();
     const clave = $("#password").val().trim();
-
-    if (email === "" || clave === "") {
-      $("#msg").text("Complete todos los campos");
+    if (correo === "" || clave === "") {
+      correo === "" ? $("#msg_user").show() : "";
+      clave === "" ? $("#msg_pass").show("") : "";
       return;
+    }
+
+    if (correo !== "rey@mail.com" || clave !== "1234") {
+      $("#msg_val").show();
+      return;
+    } else {
+      $("#msg_val").hide();
     }
 
     localStorage.setItem("saldo", 1000000);
     localStorage.setItem("transacciones", JSON.stringify([]));
     window.location.href = "menu.html";
+  });
+
+  $("#correo").on("input", function () {
+    $("#msg_user").hide();
+  });
+
+  $("#password").on("input", function () {
+    $("#msg_pass").hide();
+  });
+
+  $("#togglePassword").on("click", function () {
+    const $password = $("#password");
+    const $icon = $(this).find("i");
+
+    const isPassword = $password.attr("type") === "password";
+
+    $password.attr("type", isPassword ? "text" : "password");
+    $icon
+      .toggleClass("fa-eye", !isPassword)
+      .toggleClass("fa-eye-slash", isPassword);
   });
 
   // Menu.html
@@ -65,7 +92,7 @@ $(document).ready(function () {
     $("#lista").empty();
     lista.forEach((t) => {
       $("#lista").append(
-        `<li class="list-group-item">${t.tipo} - $${t.monto || ""}</li>`
+        `<li class="list-group-item">${t.tipo} - $${t.monto || ""}</li>`,
       );
     });
   }
